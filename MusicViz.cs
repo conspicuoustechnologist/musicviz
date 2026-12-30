@@ -460,7 +460,7 @@ class VizForm : Form {
     public VizForm(SpotifyCapture c, Settings s, double volume) {
         cap = c;
         set = s;
-        Text = "Spotify Viz";
+        Text = "MusicViz";
         FormBorderStyle = FormBorderStyle.None;
         SetStyle(ControlStyles.Opaque | ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint, true);
         TopMost = set.OnTop;
@@ -1214,7 +1214,7 @@ class VizForm : Form {
         if (plate.Width > 0 && modeKey.X < plate.X + plate.Width + h / 2) modeKey = Rectangle.Empty;   // no room on a small TV
         if (plateFor == look) return;
         plateFor = look;
-        const string Name = "SPOTIFY VIZ";
+        const string Name = "MUSIC VIZ";
         using (var font = CreditFont(px))
         using (var probe = new Bitmap(1, 1))
         using (var pg = Graphics.FromImage(probe)) {
@@ -1547,12 +1547,21 @@ static class Start {
     // Options: --pid N (listen to another process), --settings file, --open file or folder, --volume 0-100,
     // --glitch static or degauss (for testing: a CRT glitch every few seconds),
     // --hover 0-3 (for testing: pretend the mouse is on a window button, or 3 = the album art), --selftest out.png, --frames N (selftest length), --size 1920x1080 (selftest only, as full screen)
+    // The app used to be called Spotify Viz. The first run under the new name brings the old settings, playlist and lyrics along.
+    static string DataFolder(string root) {
+        string now = System.IO.Path.Combine(root, "MusicViz"), old = System.IO.Path.Combine(root, "SpotifyViz");
+        if (System.IO.Directory.Exists(now) || !System.IO.Directory.Exists(old)) return now;
+        try { System.IO.Directory.Move(old, now); return now; }
+        catch (System.IO.IOException) { return old; }                      // in use, maybe by the old version: share it for now
+        catch (UnauthorizedAccessException) { return old; }
+    }
+
     [STAThread]
     static void Main(string[] args) {
         SetProcessDPIAware();
         int pid = 0; string test = null; int hover = -1; int frames = 250; string open = null; int glitch = 0; double volume = 1; var size = Size.Empty;
         var set = new Settings { Path = System.IO.Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SpotifyViz", "settings.txt") };
+            DataFolder(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)), "settings.txt") };
         for (int i = 0; i + 1 < args.Length; i += 2) {
             if (args[i] == "--pid") pid = int.Parse(args[i + 1]);
             if (args[i] == "--frames") frames = int.Parse(args[i + 1]);
@@ -1572,7 +1581,7 @@ static class Start {
             else form.RunLoop();
         } catch (Exception e) {
             if (test != null) System.IO.File.WriteAllText(test + ".txt", e.ToString());
-            else MessageBox.Show(e.Message, "Spotify Viz");
+            else MessageBox.Show(e.Message, "MusicViz");
         }
     }
 }

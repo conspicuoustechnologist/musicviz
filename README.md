@@ -1,4 +1,4 @@
-# Spotify Viz
+# MusicViz
 
 A Winamp-style spectrum analyzer for Windows. It listens only to Spotify, or plays your own music files.
 
@@ -30,7 +30,7 @@ It needs no Spotify login or API key. It reads the audio Windows is already play
 
 ## Running it
 
-Run `SpotifyViz.exe` and play something. There is nothing to install. The app isn't signed, so Windows may show a warning the first time. Click "More info", then "Run anyway".
+Run `MusicViz.exe` and play something. There is nothing to install. The app isn't signed, so Windows may show a warning the first time. Click "More info", then "Run anyway".
 
 ## Playing your own music
 
@@ -44,13 +44,13 @@ In CRT mode the playlist has an Expert / Novice switch, and the TV in MTV mode h
 
 Press `L` to turn it on or off, for Spotify or your own files. The lyrics come from [LRCLIB](https://lrclib.net), a free site where people submit lyrics, so some songs have none and some timings are a little off. If a song's lyrics aren't timed, there's a small down arrow next to them. Click the lyrics for the next lines, or use the mouse wheel over them to go back or ahead.
 
-While it's on, each song's artist and title are sent to that site to find them. The answers are kept in `%APPDATA%\SpotifyViz\lyrics`, so a song isn't normally looked up twice. Your own files need artist and title tags for this to work.
+While it's on, each song's artist and title are sent to that site to find them. The answers are kept in `%APPDATA%\MusicViz\lyrics`, so a song isn't normally looked up twice. Your own files need artist and title tags for this to work.
 
 ## MTV mode
 
 Press `M` to turn it on or off. The window becomes an old TV set, and CRT mode comes on with it. Full screen doesn't show the TV. Drag its edges to make it any shape you like, and double-click the TV's body to go back to the standard size. The button below the screen shows and hides the playlist. A few seconds of credits show in the lower left at the start of each song.
 
-The record label comes from your file's tags if it's there. Otherwise the artist and album are sent to [MusicBrainz](https://musicbrainz.org), a free music database, to look it up. Some albums came out on more than one label, so it may not always pick the one you expect, and the site is sometimes too busy to answer. The answers are kept in `%APPDATA%\SpotifyViz\labels`.
+The record label comes from your file's tags if it's there. Otherwise the artist and album are sent to [MusicBrainz](https://musicbrainz.org), a free music database, to look it up. Some albums came out on more than one label, so it may not always pick the one you expect, and the site is sometimes too busy to answer. The answers are kept in `%APPDATA%\MusicViz\labels`.
 
 ## Controls
 
@@ -73,13 +73,13 @@ The record label comes from your file's tags if it's there. Otherwise the artist
 - `+` and `-` bigger and smaller
 - `F11` or double-click the picture for full screen, `Esc` to leave it
 
-Settings are saved in `%APPDATA%\SpotifyViz\settings.txt`.
+Settings are saved in `%APPDATA%\MusicViz\settings.txt`. This app used to be called Spotify Viz. If you have settings from that version, they move over the first time you run this one.
 
 ## Building it
 
 Run `build.cmd`. It uses the C# compiler that comes with Windows, so there is nothing to download.
 
-- `SpotifyViz.cs` captures the audio, works out the bars and runs the window
+- `MusicViz.cs` captures the audio, works out the bars and runs the window
 - `Gl.cs` has the OpenGL setup and the shaders
 - `Track.cs` gets the song info and album art colors
 - `Player.cs` plays music files
